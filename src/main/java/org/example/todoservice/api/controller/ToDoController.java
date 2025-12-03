@@ -1,0 +1,43 @@
+package org.example.todoservice.api.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class ToDoController {
+
+    TotoService todoService;
+
+    @PostMapping
+    public ResponseEntity<?> createTodo(@RequestBody ToDoRequestDto todo) {
+        todoService.createTodo(todo);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TodoResponseDto>> getAllTodos() {
+        return ResponseEntity.ok(
+                todoService.getAllTodos()
+        );
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TodoResponseDto> getTodoById(@PathVariable Long id) {
+        return ResponseEntity.ok(
+                todoService.getTodoById(id)
+        );
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TodoResponseDto> updateTodo(@PathVariable Long id, @RequestBody ToDoRequestDto todo) {
+        return ResponseEntity.ok(
+                todoService.updateTodo(id, todo)
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
+        return ResponseEntity.noContent().build();
+    }
+
+}
