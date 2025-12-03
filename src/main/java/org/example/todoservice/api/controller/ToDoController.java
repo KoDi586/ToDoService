@@ -2,6 +2,7 @@ package org.example.todoservice.api.controller;
 
 import org.example.todoservice.api.dto.ToDoRequestDto;
 import org.example.todoservice.api.dto.TodoResponseDto;
+import org.example.todoservice.core.service.TotoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,7 +14,7 @@ public class ToDoController {
     TotoService todoService;
 
     @PostMapping
-    public ResponseEntity<?> createTodo(@RequestBody ToDoRequestDto todo) {
+    public ResponseEntity<Void> createTodo(@RequestBody ToDoRequestDto todo) {
         todoService.createTodo(todo);
         return ResponseEntity.ok().build();
     }
@@ -41,6 +42,7 @@ public class ToDoController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
+        todoService.deleteTodo(id);
         return ResponseEntity.noContent().build();
     }
 
