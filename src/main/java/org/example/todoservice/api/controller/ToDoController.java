@@ -3,7 +3,8 @@ package org.example.todoservice.api.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.todoservice.api.dto.ToDoRequestDto;
 import org.example.todoservice.api.dto.TodoResponseDto;
-import org.example.todoservice.core.service.TotoService;
+import org.example.todoservice.core.model.ToDoModel;
+import org.example.todoservice.core.service.ToDoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,12 +14,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ToDoController {
 
-    private final TotoService todoService;
+    private final ToDoService todoService;
 
     @PostMapping
-    public ResponseEntity<Void> createTodo(@RequestBody ToDoRequestDto todo) {
-        todoService.createTodo(todo);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<ToDoModel> createTodo(@RequestBody ToDoRequestDto todo) {
+
+        return ResponseEntity.ok(
+                todoService.createTodo(todo)
+        );
+
     }
 
     @GetMapping("/all")

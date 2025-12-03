@@ -5,6 +5,14 @@ spring:
   application:
     name: ToDoService
 
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tododb
+    username: postgres
+    password: 1234
 
 
 
